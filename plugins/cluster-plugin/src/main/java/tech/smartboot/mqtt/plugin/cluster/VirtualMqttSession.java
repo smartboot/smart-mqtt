@@ -2,7 +2,7 @@ package tech.smartboot.mqtt.plugin.cluster;
 
 import tech.smartboot.mqtt.common.enums.MqttVersion;
 import tech.smartboot.mqtt.common.message.MqttMessage;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
 
 import java.net.InetSocketAddress;
 

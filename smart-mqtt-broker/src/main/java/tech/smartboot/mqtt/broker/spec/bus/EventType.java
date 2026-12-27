@@ -8,7 +8,7 @@
  *  without special permission from the smartboot organization.
  */
 
-package tech.smartboot.mqtt.plugin.spec.bus;
+package tech.smartboot.mqtt.broker.spec.bus;
 
 import tech.smartboot.mqtt.common.AbstractSession;
 import tech.smartboot.mqtt.common.message.MqttConnAckMessage;
@@ -16,11 +16,10 @@ import tech.smartboot.mqtt.common.message.MqttConnectMessage;
 import tech.smartboot.mqtt.common.message.MqttMessage;
 import tech.smartboot.mqtt.common.message.MqttTopicSubscription;
 import tech.smartboot.mqtt.common.message.MqttUnsubscribeMessage;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.BrokerTopic;
-import tech.smartboot.mqtt.plugin.spec.MessageDeliver;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.BrokerTopic;
+import tech.smartboot.mqtt.broker.spec.MessageDeliver;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
 
 /**
  * 事件总线中支持的事件类型

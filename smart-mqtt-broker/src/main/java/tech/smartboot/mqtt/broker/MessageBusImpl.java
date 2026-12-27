@@ -10,11 +10,11 @@
 
 package tech.smartboot.mqtt.broker;
 
-import tech.smartboot.mqtt.plugin.spec.BrokerTopic;
-import tech.smartboot.mqtt.plugin.spec.Message;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
-import tech.smartboot.mqtt.plugin.spec.bus.MessageBus;
-import tech.smartboot.mqtt.plugin.spec.bus.MessageBusConsumer;
+import tech.smartboot.mqtt.broker.spec.BrokerTopic;
+import tech.smartboot.mqtt.broker.spec.Message;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.bus.MessageBus;
+import tech.smartboot.mqtt.broker.spec.bus.MessageBusConsumer;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;

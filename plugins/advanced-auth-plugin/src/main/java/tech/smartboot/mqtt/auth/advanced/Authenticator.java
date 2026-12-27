@@ -11,7 +11,7 @@
 package tech.smartboot.mqtt.auth.advanced;
 
 import tech.smartboot.mqtt.common.message.MqttConnectMessage;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
 
 import java.io.IOException;
 import java.util.concurrent.CompletableFuture;

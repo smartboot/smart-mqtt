@@ -1,7 +1,7 @@
 package tech.smartboot.mqtt.plugin.cluster;
 
-import tech.smartboot.mqtt.plugin.spec.BrokerTopic;
-import tech.smartboot.mqtt.plugin.spec.Message;
+import tech.smartboot.mqtt.broker.spec.BrokerTopic;
+import tech.smartboot.mqtt.broker.spec.Message;
 
 public class ClusterMessage {
     private final BrokerTopic topic;

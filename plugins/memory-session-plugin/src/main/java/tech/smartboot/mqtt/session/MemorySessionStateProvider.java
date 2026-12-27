@@ -10,8 +10,8 @@
 
 package tech.smartboot.mqtt.session;
 
-import tech.smartboot.mqtt.plugin.spec.provider.SessionState;
-import tech.smartboot.mqtt.plugin.spec.provider.SessionStateProvider;
+import tech.smartboot.mqtt.broker.spec.provider.SessionState;
+import tech.smartboot.mqtt.broker.spec.provider.SessionStateProvider;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

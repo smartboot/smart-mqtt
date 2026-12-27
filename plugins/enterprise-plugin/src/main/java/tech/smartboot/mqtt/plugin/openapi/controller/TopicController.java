@@ -35,7 +35,7 @@ import tech.smartboot.mqtt.plugin.openapi.to.Pagination;
 import tech.smartboot.mqtt.plugin.openapi.to.SubscriptionTO;
 import tech.smartboot.mqtt.plugin.openapi.to.TopicStatisticsTO;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.TimeUnit;

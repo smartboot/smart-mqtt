@@ -20,7 +20,7 @@ import tech.smartboot.mqtt.common.message.MqttPubRecMessage;
 import tech.smartboot.mqtt.common.message.MqttPublishMessage;
 import tech.smartboot.mqtt.common.message.variable.MqttPubQosVariableHeader;
 import tech.smartboot.mqtt.common.message.variable.properties.ReasonProperties;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
 
 /**
  * 发布Topic

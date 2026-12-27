@@ -1,9 +1,9 @@
 package tech.smartboot.mqtt.session;
 
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.Options;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.provider.SessionStateProvider;
+import tech.smartboot.mqtt.broker.spec.provider.SessionStateProvider;
 
 /**
  * @author 三刀

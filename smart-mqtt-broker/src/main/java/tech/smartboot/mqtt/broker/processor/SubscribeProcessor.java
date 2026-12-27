@@ -20,8 +20,8 @@ import tech.smartboot.mqtt.common.message.MqttTopicSubscription;
 import tech.smartboot.mqtt.common.message.payload.MqttSubAckPayload;
 import tech.smartboot.mqtt.common.message.variable.MqttReasonVariableHeader;
 import tech.smartboot.mqtt.common.message.variable.properties.ReasonProperties;
-import tech.smartboot.mqtt.plugin.spec.bus.EventObject;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.bus.EventObject;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
 
 import java.util.ArrayList;
 import java.util.List;

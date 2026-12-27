@@ -2,10 +2,10 @@ package tech.smartboot.mqtt.plugin.cluster;
 
 import tech.smartboot.feat.cloud.FeatCloud;
 import tech.smartboot.feat.core.server.HttpServer;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.Options;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
 
 /**
  * @author 三刀

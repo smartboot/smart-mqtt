@@ -8,10 +8,10 @@
  *  without special permission from the smartboot organization.
  */
 
-package tech.smartboot.mqtt.plugin.spec.provider;
+package tech.smartboot.mqtt.broker.spec.provider;
 
-import tech.smartboot.mqtt.plugin.spec.BrokerTopic;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.BrokerTopic;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
 
 /**
  * MQTT主题订阅提供者接口，用于处理客户端的主题订阅请求和主题匹配逻辑。

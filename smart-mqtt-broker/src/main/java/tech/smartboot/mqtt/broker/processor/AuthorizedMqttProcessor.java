@@ -13,7 +13,7 @@ package tech.smartboot.mqtt.broker.processor;
 import tech.smartboot.mqtt.broker.BrokerContextImpl;
 import tech.smartboot.mqtt.broker.MqttSessionImpl;
 import tech.smartboot.mqtt.common.message.MqttMessage;
-import tech.smartboot.mqtt.plugin.spec.MqttProcessor;
+import tech.smartboot.mqtt.broker.spec.MqttProcessor;
 
 /**
  * @author 三刀（zhengjunweimail@163.com）

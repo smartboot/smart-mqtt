@@ -16,8 +16,8 @@ import tech.smartboot.mqtt.common.enums.MqttVersion;
 import tech.smartboot.mqtt.common.message.MqttPacketIdentifierMessage;
 import tech.smartboot.mqtt.common.message.variable.MqttPacketIdVariableHeader;
 import tech.smartboot.mqtt.common.message.variable.properties.PublishProperties;
-import tech.smartboot.mqtt.plugin.spec.Message;
-import tech.smartboot.mqtt.plugin.spec.PublishBuilder;
+import tech.smartboot.mqtt.broker.spec.Message;
+import tech.smartboot.mqtt.broker.spec.PublishBuilder;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentLinkedQueue;

@@ -7,9 +7,9 @@ import tech.smartboot.mqtt.plugin.kafka.storage.store.PersistentMessageStore;
 import tech.smartboot.mqtt.plugin.spec.BrokerContext;
 import tech.smartboot.mqtt.plugin.spec.Options;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.schema.Enum;
-import tech.smartboot.mqtt.plugin.spec.schema.Item;
-import tech.smartboot.mqtt.plugin.spec.schema.Schema;
+import tech.smartboot.mqtt.broker.spec.schema.Enum;
+import tech.smartboot.mqtt.broker.spec.schema.Item;
+import tech.smartboot.mqtt.broker.spec.schema.Schema;
 
 import java.io.File;
 import java.nio.file.Path;

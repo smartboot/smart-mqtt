@@ -35,9 +35,9 @@ import tech.smartboot.mqtt.common.message.MqttPublishMessage;
 import tech.smartboot.mqtt.common.message.MqttSubscribeMessage;
 import tech.smartboot.mqtt.common.message.MqttUnsubscribeMessage;
 import tech.smartboot.mqtt.common.util.ValidateUtils;
-import tech.smartboot.mqtt.plugin.spec.MqttProcessor;
-import tech.smartboot.mqtt.plugin.spec.bus.EventObject;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.MqttProcessor;
+import tech.smartboot.mqtt.broker.spec.bus.EventObject;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
 
 import java.util.Collections;
 import java.util.HashMap;

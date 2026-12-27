@@ -44,11 +44,11 @@ import tech.smartboot.mqtt.plugin.openapi.enums.ConnectionStatusEnum;
 import tech.smartboot.mqtt.plugin.openapi.to.ClientStateTO;
 import tech.smartboot.mqtt.plugin.openapi.to.ConnectionTO;
 import tech.smartboot.mqtt.plugin.openapi.to.Pagination;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.bus.AsyncEventObject;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.bus.AsyncEventObject;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
 
 import java.net.InetAddress;
 import java.util.ArrayList;

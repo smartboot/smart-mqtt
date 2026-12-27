@@ -8,7 +8,7 @@
  *  without special permission from the smartboot organization.
  */
 
-package tech.smartboot.mqtt.plugin.spec.bus;
+package tech.smartboot.mqtt.broker.spec.bus;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;

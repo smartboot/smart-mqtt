@@ -4,8 +4,8 @@ import tech.smartboot.feat.cloud.annotation.Autowired;
 import tech.smartboot.feat.cloud.annotation.Bean;
 import tech.smartboot.feat.cloud.annotation.PostConstruct;
 import tech.smartboot.feat.cloud.annotation.Value;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.Options;
 
 /**
  * MQTT Broker 配置类，负责从配置文件加载并初始化 Broker 的各项运行参数。

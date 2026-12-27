@@ -14,10 +14,10 @@ import io.github.smartboot.socket.timer.TimerTask;
 import tech.smartboot.mqtt.broker.MqttSessionImpl;
 import tech.smartboot.mqtt.common.AsyncTask;
 import tech.smartboot.mqtt.common.message.MqttConnectMessage;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.bus.AsyncEventObject;
-import tech.smartboot.mqtt.plugin.spec.bus.EventBusConsumer;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.bus.AsyncEventObject;
+import tech.smartboot.mqtt.broker.spec.bus.EventBusConsumer;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
 
 import java.util.concurrent.TimeUnit;
 

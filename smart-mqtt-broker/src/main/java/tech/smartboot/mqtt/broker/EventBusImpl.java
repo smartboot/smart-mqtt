@@ -10,10 +10,10 @@
 
 package tech.smartboot.mqtt.broker;
 
-import tech.smartboot.mqtt.plugin.spec.bus.DisposableEventBusSubscriber;
-import tech.smartboot.mqtt.plugin.spec.bus.EventBus;
-import tech.smartboot.mqtt.plugin.spec.bus.EventBusConsumer;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.bus.DisposableEventBusSubscriber;
+import tech.smartboot.mqtt.broker.spec.bus.EventBus;
+import tech.smartboot.mqtt.broker.spec.bus.EventBusConsumer;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
 
 import java.util.List;
 import java.util.Map;

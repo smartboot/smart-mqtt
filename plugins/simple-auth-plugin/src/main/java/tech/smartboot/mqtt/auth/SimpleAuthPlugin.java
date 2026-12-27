@@ -2,12 +2,12 @@ package tech.smartboot.mqtt.auth;
 
 import tech.smartboot.mqtt.common.enums.MqttConnectReturnCode;
 import tech.smartboot.mqtt.common.message.MqttConnectMessage;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.Options;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.bus.AsyncEventObject;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.bus.AsyncEventObject;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
 
 import java.util.Arrays;
 import java.util.Map;

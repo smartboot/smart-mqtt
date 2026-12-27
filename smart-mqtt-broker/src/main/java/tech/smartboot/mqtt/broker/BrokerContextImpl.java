@@ -21,26 +21,20 @@ import tech.smartboot.mqtt.common.MqttProtocol;
 import tech.smartboot.mqtt.common.enums.MqttQoS;
 import tech.smartboot.mqtt.common.util.MqttUtil;
 import tech.smartboot.mqtt.common.util.ValidateUtils;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.BrokerTopic;
-import tech.smartboot.mqtt.plugin.spec.Message;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
-import tech.smartboot.mqtt.plugin.spec.Options;
-import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.PluginRegistry;
-import tech.smartboot.mqtt.plugin.spec.PluginRegistryImpl;
-import tech.smartboot.mqtt.plugin.spec.bus.AsyncEventObject;
-import tech.smartboot.mqtt.plugin.spec.bus.EventBus;
-import tech.smartboot.mqtt.plugin.spec.bus.EventBusConsumer;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
-import tech.smartboot.mqtt.plugin.spec.bus.MessageBus;
-import tech.smartboot.mqtt.plugin.spec.provider.Providers;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.BrokerTopic;
+import tech.smartboot.mqtt.broker.spec.Message;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.Options;
+import tech.smartboot.mqtt.broker.spec.bus.AsyncEventObject;
+import tech.smartboot.mqtt.broker.spec.bus.EventBus;
+import tech.smartboot.mqtt.broker.spec.bus.EventBusConsumer;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.bus.MessageBus;
+import tech.smartboot.mqtt.broker.spec.provider.Providers;
 
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.ServiceLoader;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutorService;
@@ -206,14 +200,6 @@ public class BrokerContextImpl implements BrokerContext {
      */
     private final EventBusImpl eventBus = new EventBusImpl();
 
-    /**
-     * 已加载的插件列表。
-     * <p>
-     * 存储所有已安装的插件实例，支持在运行时动态扩展Broker的功能。
-     * 插件按照优先级顺序排序和执行。
-     * </p>
-     */
-    private final List<Plugin> plugins = new ArrayList<>();
 
     /**
      * 服务提供者管理器，用于管理和获取各种服务实现。
@@ -243,8 +229,6 @@ public class BrokerContextImpl implements BrokerContext {
      */
     private final MqttBrokerMessageProcessor processor = new MqttBrokerMessageProcessor(this);
 
-
-    private final PluginRegistryImpl pluginRegistry = new PluginRegistryImpl(this);
 
     private BufferPagePool bufferPagePool;
 
@@ -290,10 +274,6 @@ public class BrokerContextImpl implements BrokerContext {
         subscribeMessageBus();
 
         initPushThread();
-
-        loadAndInstallPlugins();
-
-        pluginRegistry.init();
 
         try {
             processor.addPlugin(options.getPluginGroup());
@@ -449,42 +429,6 @@ public class BrokerContextImpl implements BrokerContext {
         eventBus.subscribe(EventType.TOPIC_CREATE, (eventType, brokerTopic) -> subscribeTopicTree.match((BrokerTopicImpl) brokerTopic));
     }
 
-    /**
-     * 加载并安装插件，扩展Broker功能。
-     * <p>
-     * 插件管理流程：
-     * <ul>
-     *   <li>使用ServiceLoader机制加载插件：
-     *     <ul>
-     *       <li>自动发现classpath中的插件实现</li>
-     *       <li>记录插件加载信息</li>
-     *     </ul>
-     *   </li>
-     *   <li>插件安装：
-     *     <ul>
-     *       <li>按优先级排序插件</li>
-     *       <li>依次调用插件的install方法</li>
-     *       <li>初始化插件功能</li>
-     *     </ul>
-     *   </li>
-     * </ul>
-     * </p>
-     *
-     * @throws Throwable 如果插件加载或安装过程中发生错误
-     */
-    private void loadAndInstallPlugins() throws Throwable {
-        for (Plugin plugin : ServiceLoader.load(Plugin.class, BrokerContextImpl.class.getClassLoader())) {
-            System.out.println("load plugin: " + plugin.pluginName());
-            plugins.add(plugin);
-        }
-        //安装插件
-        plugins.sort(Comparator.comparingInt(Plugin::order));
-        for (Plugin plugin : plugins) {
-            System.out.println("install plugin: " + plugin.pluginName());
-            plugin.install(this);
-        }
-    }
-
     @Override
     public Options Options() {
         return options;
@@ -567,11 +511,6 @@ public class BrokerContextImpl implements BrokerContext {
     }
 
     @Override
-    public PluginRegistry pluginRegistry() {
-        return pluginRegistry;
-    }
-
-    @Override
     public BufferPagePool bufferPagePool() {
         return bufferPagePool;
     }
@@ -590,9 +529,5 @@ public class BrokerContextImpl implements BrokerContext {
         inflightQueueTimer.shutdown();
 
         bufferPagePool.release();
-        pluginRegistry.destroy();
-        //卸载插件
-        plugins.forEach(Plugin::uninstall);
-        plugins.clear();
     }
 }

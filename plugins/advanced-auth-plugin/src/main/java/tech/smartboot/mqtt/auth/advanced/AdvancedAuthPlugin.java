@@ -16,13 +16,13 @@ import tech.smartboot.mqtt.auth.advanced.provider.HttpAuthenticator;
 import tech.smartboot.mqtt.auth.advanced.provider.RedisAuthenticator;
 import tech.smartboot.mqtt.common.enums.MqttConnectReturnCode;
 import tech.smartboot.mqtt.common.message.MqttConnectMessage;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.Options;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
-import tech.smartboot.mqtt.plugin.spec.schema.Item;
-import tech.smartboot.mqtt.plugin.spec.schema.Schema;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.schema.Item;
+import tech.smartboot.mqtt.broker.spec.schema.Schema;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -185,8 +185,8 @@ public class AdvancedAuthPlugin extends Plugin {
         // ========== 认证链配置区域 ==========
         Item chainArray = Item.MultiEnum("chain", "认证链顺序")
                 .addEnums(
-                        tech.smartboot.mqtt.plugin.spec.schema.Enum.of("redis", "Redis 认证"),
-                        tech.smartboot.mqtt.plugin.spec.schema.Enum.of("http", "HTTP 认证")
+                        tech.smartboot.mqtt.broker.spec.schema.Enum.of("redis", "Redis 认证"),
+                        tech.smartboot.mqtt.broker.spec.schema.Enum.of("http", "HTTP 认证")
 //                        tech.smartboot.mqtt.plugin.spec.schema.Enum.of("mysql", "MySQL 认证")
                 )
                 .col(12)

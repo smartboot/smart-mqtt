@@ -15,7 +15,7 @@ import tech.smartboot.mqtt.auth.advanced.AuthResult;
 import tech.smartboot.mqtt.auth.advanced.PluginUtil;
 import tech.smartboot.mqtt.auth.advanced.config.RedisConfig;
 import tech.smartboot.mqtt.common.message.MqttConnectMessage;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
 import tech.smartboot.redisun.Redisun;
 
 import java.nio.charset.StandardCharsets;

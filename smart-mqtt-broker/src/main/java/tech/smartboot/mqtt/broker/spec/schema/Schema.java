@@ -1,4 +1,4 @@
-package tech.smartboot.mqtt.plugin.spec.schema;
+package tech.smartboot.mqtt.broker.spec.schema;
 
 import java.util.ArrayList;
 import java.util.List;

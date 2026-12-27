@@ -1,4 +1,4 @@
-package tech.smartboot.mqtt.plugin.spec;
+package tech.smartboot.mqtt.broker.spec;
 
 import io.github.smartboot.socket.StateMachineEnum;
 import io.github.smartboot.socket.Plugin;

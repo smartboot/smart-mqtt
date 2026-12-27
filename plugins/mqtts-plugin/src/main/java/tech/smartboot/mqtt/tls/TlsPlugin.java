@@ -9,11 +9,11 @@ import tech.smartboot.mqtt.common.MqttMessageProcessor;
 import tech.smartboot.mqtt.common.MqttProtocol;
 import tech.smartboot.mqtt.common.message.MqttMessage;
 import tech.smartboot.mqtt.common.util.MqttUtil;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.Options;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.schema.Item;
-import tech.smartboot.mqtt.plugin.spec.schema.Schema;
+import tech.smartboot.mqtt.broker.spec.schema.Item;
+import tech.smartboot.mqtt.broker.spec.schema.Schema;
 
 import java.io.ByteArrayInputStream;
 

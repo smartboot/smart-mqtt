@@ -8,7 +8,17 @@
  *  without special permission from the smartboot organization.
  */
 
-package tech.smartboot.mqtt.plugin.spec;
+package tech.smartboot.mqtt.plugin;
+
+import tech.smartboot.feat.cloud.annotation.Autowired;
+import tech.smartboot.feat.cloud.annotation.Bean;
+import tech.smartboot.feat.cloud.annotation.PostConstruct;
+import tech.smartboot.feat.cloud.annotation.PreDestroy;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.plugin.spec.Plugin;
+import tech.smartboot.mqtt.plugin.spec.PluginContainer;
+import tech.smartboot.mqtt.plugin.spec.PluginException;
+import tech.smartboot.mqtt.plugin.spec.PluginRegistry;
 
 import java.io.File;
 import java.net.URL;
@@ -22,15 +32,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author 三刀
  * @version v1.0 4/25/25
  */
+@Bean
 public class PluginRegistryImpl implements PluginRegistry {
     private final Map<Integer, PluginUnit> plugins = new ConcurrentHashMap<>();
-    private final BrokerContext brokerContext;
+    @Autowired
+    private BrokerContext brokerContext;
     private File baseDir;
 
-    public PluginRegistryImpl(BrokerContext brokerContext) {
-        this.brokerContext = brokerContext;
-    }
-
+    @PostConstruct
     public void init() throws Throwable {
         String baseDirPath = System.getProperty("SMART_MQTT_PLUGINS");
         if (baseDirPath == null) {
@@ -159,6 +168,7 @@ public class PluginRegistryImpl implements PluginRegistry {
         }
     }
 
+    @PreDestroy
     public void destroy() {
         plugins.forEach((id, plugin) -> {
             plugin.plugin.uninstall();

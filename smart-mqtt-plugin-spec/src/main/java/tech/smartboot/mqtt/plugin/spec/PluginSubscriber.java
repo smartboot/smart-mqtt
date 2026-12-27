@@ -1,8 +1,8 @@
 package tech.smartboot.mqtt.plugin.spec;
 
-import tech.smartboot.mqtt.plugin.spec.bus.EventBusConsumer;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
-import tech.smartboot.mqtt.plugin.spec.bus.MessageBusConsumer;
+import tech.smartboot.mqtt.broker.spec.bus.EventBusConsumer;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.bus.MessageBusConsumer;
 
 /**
  * @author 三刀

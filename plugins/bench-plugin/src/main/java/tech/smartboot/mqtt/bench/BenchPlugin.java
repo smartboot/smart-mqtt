@@ -13,12 +13,12 @@ package tech.smartboot.mqtt.bench;
 import io.github.smartboot.socket.enhance.EnhanceAsynchronousChannelProvider;
 import tech.smartboot.mqtt.client.MqttClient;
 import tech.smartboot.mqtt.common.enums.MqttQoS;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.Options;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.schema.Enum;
-import tech.smartboot.mqtt.plugin.spec.schema.Item;
-import tech.smartboot.mqtt.plugin.spec.schema.Schema;
+import tech.smartboot.mqtt.broker.spec.schema.Enum;
+import tech.smartboot.mqtt.broker.spec.schema.Item;
+import tech.smartboot.mqtt.broker.spec.schema.Schema;
 
 import java.nio.channels.AsynchronousChannelGroup;
 import java.util.ArrayList;

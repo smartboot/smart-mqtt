@@ -13,7 +13,7 @@ package tech.smartboot.mqtt.broker.topic;
 import tech.smartboot.mqtt.common.TopicToken;
 import tech.smartboot.mqtt.common.exception.MqttException;
 import tech.smartboot.mqtt.common.message.MqttCodecUtil;
-import tech.smartboot.mqtt.plugin.spec.BrokerTopic;
+import tech.smartboot.mqtt.broker.spec.BrokerTopic;
 
 import java.util.Collections;
 import java.util.Map;

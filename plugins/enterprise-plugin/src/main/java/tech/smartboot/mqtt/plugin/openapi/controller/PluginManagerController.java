@@ -37,12 +37,13 @@ import tech.smartboot.mqtt.plugin.openapi.OpenApi;
 import tech.smartboot.mqtt.plugin.openapi.enums.PluginStatusEnum;
 import tech.smartboot.mqtt.plugin.openapi.to.PluginItem;
 import tech.smartboot.mqtt.plugin.openapi.to.RepositoryPlugin;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.bus.DisposableEventBusSubscriber;
-import tech.smartboot.mqtt.plugin.spec.bus.EventBusConsumer;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
-import tech.smartboot.mqtt.plugin.spec.schema.Schema;
+import tech.smartboot.mqtt.plugin.spec.PluginRegistry;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.bus.DisposableEventBusSubscriber;
+import tech.smartboot.mqtt.broker.spec.bus.EventBusConsumer;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.schema.Schema;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -79,6 +80,9 @@ public class PluginManagerController {
 
     @Autowired
     private BrokerContext brokerContext;
+
+    @Autowired
+    private PluginRegistry pluginRegistry;
 
     /**
      * 当前插件id
@@ -208,7 +212,7 @@ public class PluginManagerController {
         if (!restart) {
             return RestResult.ok(null);
         }
-        if (brokerContext.pluginRegistry().getPlugin(id) == null) {
+        if (pluginRegistry.getPlugin(id) == null) {
             return enable(id);
         }
         if (current) {
@@ -284,7 +288,7 @@ public class PluginManagerController {
     }
 
     private void setPluginStatus(Plugin plugin, PluginItem item) {
-        Plugin enabledPlugins = brokerContext.pluginRegistry().getPlugin(plugin.id());
+        Plugin enabledPlugins = pluginRegistry.getPlugin(plugin.id());
         if (enabledPlugins != null) {
             item.setVersion(enabledPlugins.getVersion());
             if (enabledPlugins.isInstalled()) {
@@ -387,7 +391,7 @@ public class PluginManagerController {
 
     @RequestMapping("/uninstall")
     public RestResult<Void> uninstall(@Param("id") int id) throws IOException {
-        if (brokerContext.pluginRegistry().containsPlugin(id)) {
+        if (pluginRegistry.containsPlugin(id)) {
             return RestResult.fail("请先停用该插件");
         }
         PluginUnit plugin = this.localPlugins.remove(id);
@@ -401,7 +405,7 @@ public class PluginManagerController {
 
     @RequestMapping("/enable")
     public RestResult<Void> enable(@Param("id") int id) throws Throwable {
-        if (brokerContext.pluginRegistry().containsPlugin(id)) {
+        if (pluginRegistry.containsPlugin(id)) {
             return RestResult.fail("该插件已启用");
         }
         if (plugin.id() != id) {
@@ -412,7 +416,7 @@ public class PluginManagerController {
             }
             Files.copy(path, new File(storage.getParentFile().getParentFile(), plugin.pluginFile.getName()).toPath(), StandardCopyOption.REPLACE_EXISTING);
         }
-        brokerContext.pluginRegistry().startPlugin(id);
+        pluginRegistry.startPlugin(id);
         return RestResult.ok(null);
     }
 
@@ -424,7 +428,7 @@ public class PluginManagerController {
 
             @Override
             public void onOpen(SseEmitter sseEmitter) throws IOException {
-                Plugin plugin = brokerContext.pluginRegistry().getPlugin(id);
+                Plugin plugin = pluginRegistry.getPlugin(id);
                 if (plugin == null) {
                     sseEmitter.sendAsJson(RestResult.fail("该插件未启动"));
                     return;
@@ -470,7 +474,7 @@ public class PluginManagerController {
                 return RestResult.fail("插件停用失败!");
             }
         }
-        brokerContext.pluginRegistry().stopPlugin(id);
+        pluginRegistry.stopPlugin(id);
         return RestResult.ok(null);
     }
 
@@ -542,7 +546,7 @@ public class PluginManagerController {
             return RestResult.fail("插件存储本地仓库失败");
         }
         //当前插件正在使用中，自动启用
-        if (brokerContext.pluginRegistry().getPlugin(plugin.id()) != null) {
+        if (pluginRegistry.getPlugin(plugin.id()) != null) {
             disable(plugin.id());
             return enable(plugin.id());
         } else {

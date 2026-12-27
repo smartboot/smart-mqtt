@@ -10,8 +10,8 @@
 
 package tech.smartboot.mqtt.broker.topic;
 
-import tech.smartboot.mqtt.plugin.spec.Message;
-import tech.smartboot.mqtt.plugin.spec.MessageQueue;
+import tech.smartboot.mqtt.broker.spec.Message;
+import tech.smartboot.mqtt.broker.spec.MessageQueue;
 
 import java.util.concurrent.atomic.AtomicLong;
 

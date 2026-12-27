@@ -8,22 +8,21 @@
  *  without special permission from the smartboot organization.
  */
 
-package tech.smartboot.mqtt.plugin.spec;
+package tech.smartboot.mqtt.broker.spec;
 
-import tech.smartboot.mqtt.common.message.MqttMessage;
+import tech.smartboot.mqtt.common.TopicToken;
 
 /**
  * @author 三刀
- * @version V1.0 , 2018/4/25
+ * @version v1.0 4/14/25
  */
-public interface MqttProcessor<B extends BrokerContext, T extends MqttMessage, M extends MqttSession> {
+public interface BrokerTopic {
 
-    /**
-     * 处理Mqtt消息
-     *
-     * @param context
-     * @param session
-     * @param t
-     */
-    void process(B context, M session, T t);
+    byte[] encodedTopicBytes();
+
+    int subscribeCount();
+
+    String getTopic();
+
+    TopicToken toTopicToken();
 }

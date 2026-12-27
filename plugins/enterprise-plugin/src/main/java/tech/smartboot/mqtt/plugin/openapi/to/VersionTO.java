@@ -11,7 +11,7 @@
 package tech.smartboot.mqtt.plugin.openapi.to;
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.Options;
 
 public class VersionTO {
     private String name;

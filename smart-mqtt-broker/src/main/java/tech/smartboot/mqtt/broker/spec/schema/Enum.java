@@ -1,4 +1,4 @@
-package tech.smartboot.mqtt.plugin.spec.schema;
+package tech.smartboot.mqtt.broker.spec.schema;
 
 /**
  * @author 三刀

@@ -18,8 +18,8 @@ import tech.smartboot.mqtt.common.message.MqttUnsubscribeMessage;
 import tech.smartboot.mqtt.common.message.payload.Mqtt5UnsubAckPayload;
 import tech.smartboot.mqtt.common.message.variable.MqttReasonVariableHeader;
 import tech.smartboot.mqtt.common.message.variable.properties.ReasonProperties;
-import tech.smartboot.mqtt.plugin.spec.bus.EventObject;
-import tech.smartboot.mqtt.plugin.spec.bus.EventType;
+import tech.smartboot.mqtt.broker.spec.bus.EventObject;
+import tech.smartboot.mqtt.broker.spec.bus.EventType;
 
 /**
  * 客户端发送 UNSUBSCRIBE 报文给服务端，用于取消订阅主题。

@@ -8,7 +8,7 @@
  *  without special permission from the smartboot organization.
  */
 
-package tech.smartboot.mqtt.plugin.spec.provider;
+package tech.smartboot.mqtt.broker.spec.provider;
 
 
 /**

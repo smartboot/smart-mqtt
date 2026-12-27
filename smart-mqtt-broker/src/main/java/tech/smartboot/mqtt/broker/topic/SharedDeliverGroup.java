@@ -10,8 +10,8 @@
 
 package tech.smartboot.mqtt.broker.topic;
 
-import tech.smartboot.mqtt.plugin.spec.MessageDeliver;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.MessageDeliver;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
 
 class SharedDeliverGroup extends DeliverGroup {
     private final SharedOrderedMessageDeliver record;

@@ -24,7 +24,7 @@ import tech.smartboot.feat.core.server.HttpRequest;
 import tech.smartboot.mqtt.auth.advanced.AuthResult;
 import tech.smartboot.mqtt.auth.advanced.config.HttpConfig;
 import tech.smartboot.mqtt.common.message.MqttConnectMessage;
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
 
 import java.io.IOException;
 import java.nio.channels.AsynchronousChannelGroup;

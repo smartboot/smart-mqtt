@@ -2,12 +2,12 @@ package tech.smartboot.mqtt.bridge.redis;
 
 
 import tech.smartboot.mqtt.common.util.MqttUtil;
-import tech.smartboot.mqtt.plugin.spec.BrokerContext;
-import tech.smartboot.mqtt.plugin.spec.Options;
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+import tech.smartboot.mqtt.broker.spec.Options;
 import tech.smartboot.mqtt.plugin.spec.Plugin;
-import tech.smartboot.mqtt.plugin.spec.schema.Enum;
-import tech.smartboot.mqtt.plugin.spec.schema.Item;
-import tech.smartboot.mqtt.plugin.spec.schema.Schema;
+import tech.smartboot.mqtt.broker.spec.schema.Enum;
+import tech.smartboot.mqtt.broker.spec.schema.Item;
+import tech.smartboot.mqtt.broker.spec.schema.Schema;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

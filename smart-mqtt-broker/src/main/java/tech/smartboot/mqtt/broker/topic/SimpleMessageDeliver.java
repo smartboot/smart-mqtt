@@ -14,7 +14,7 @@ import tech.smartboot.mqtt.broker.SessionSubscribeRelation;
 import tech.smartboot.mqtt.common.message.MqttFixedHeader;
 import tech.smartboot.mqtt.common.message.MqttPublishMessage;
 import tech.smartboot.mqtt.common.message.variable.MqttPublishVariableHeader;
-import tech.smartboot.mqtt.plugin.spec.Message;
+import tech.smartboot.mqtt.broker.spec.Message;
 
 /**
  * MQTT主题消费者记录类，负责管理单个订阅者的消息消费状态和推送逻辑。

@@ -8,13 +8,13 @@
  *  without special permission from the smartboot organization.
  */
 
-package tech.smartboot.mqtt.plugin.spec;
+package tech.smartboot.mqtt.broker.spec;
 
 import io.github.smartboot.socket.buffer.BufferPagePool;
 import io.github.smartboot.socket.timer.Timer;
-import tech.smartboot.mqtt.plugin.spec.bus.EventBus;
-import tech.smartboot.mqtt.plugin.spec.bus.MessageBus;
-import tech.smartboot.mqtt.plugin.spec.provider.Providers;
+import tech.smartboot.mqtt.broker.spec.bus.EventBus;
+import tech.smartboot.mqtt.broker.spec.bus.MessageBus;
+import tech.smartboot.mqtt.broker.spec.provider.Providers;
 
 /**
  * @author 三刀
@@ -52,8 +52,6 @@ public interface BrokerContext {
     Timer getTimer();
 
     Providers getProviders();
-
-    PluginRegistry pluginRegistry();
 
     /**
      * 获取缓冲区池

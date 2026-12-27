@@ -8,9 +8,9 @@
  *  without special permission from the smartboot organization.
  */
 
-package tech.smartboot.mqtt.plugin.spec.bus;
+package tech.smartboot.mqtt.broker.spec.bus;
 
-import tech.smartboot.mqtt.plugin.spec.MqttSession;
+import tech.smartboot.mqtt.broker.spec.MqttSession;
 
 /**
  * 通用事件模型

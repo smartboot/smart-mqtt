@@ -10,6 +10,8 @@
 
 package tech.smartboot.mqtt.plugin.spec;
 
+import tech.smartboot.mqtt.broker.spec.BrokerContext;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;

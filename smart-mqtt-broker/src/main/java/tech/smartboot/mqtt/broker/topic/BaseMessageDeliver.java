@@ -18,8 +18,8 @@ import tech.smartboot.mqtt.common.enums.MqttQoS;
 import tech.smartboot.mqtt.common.enums.MqttVersion;
 import tech.smartboot.mqtt.common.message.variable.MqttPublishVariableHeader;
 import tech.smartboot.mqtt.common.message.variable.properties.PublishProperties;
-import tech.smartboot.mqtt.plugin.spec.Message;
-import tech.smartboot.mqtt.plugin.spec.MessageDeliver;
+import tech.smartboot.mqtt.broker.spec.Message;
+import tech.smartboot.mqtt.broker.spec.MessageDeliver;
 
 /**
  * MQTT消息消费的抽象基类，负责管理消息的消费状态和推送机制。
